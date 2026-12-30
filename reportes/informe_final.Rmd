@@ -211,6 +211,10 @@ knitr::kable(esc25, caption = "Efecto de un año de inflación sobre un ingreso 
 educación técnica, cuidado infantil, presupuestar en términos reales y
 actualizar los pronósticos cada trimestre, cada una con su evidencia,
 responsable e indicador de seguimiento.)*
+*Reducir los costos y trámites de la formalización, sobre todo para negocios pequeños.
+*Fortalecer la capacitación técnica vinculada a las actividades con más empleo en la región.
+*Impulsar medidas que faciliten el acceso de las mujeres a empleos formales, como servicios de cuidado infantil.
+*Dar seguimiento al ingreso real, y no solo al nominal, al evaluar el poder adquisitivo.
 
 **Limitaciones:** la serie de pronóstico tiene 36 meses; la EPEN 2023 cubre un
 solo año; las proyecciones oficiales no son específicas de Cusco; los modelos
