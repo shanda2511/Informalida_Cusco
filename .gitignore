@@ -1,0 +1,17 @@
+# Historial y temporales de R
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Temporales del sistema
+.DS_Store
+Thumbs.db
+
+# Datos demasiado pesados (subir solo los CSV limpios)
+# datos_raw/*.zip
+# datos_raw/*.sav
+
+# Salidas parciales de knitr
+*_cache/
+*_files/

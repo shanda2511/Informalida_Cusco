@@ -1,0 +1,234 @@
+---
+title: "Informalidad, ingresos e inflación en Cusco: series de tiempo y pronósticos"
+subtitle: "Entrega final — Unidad III · Análisis de Datos Económicos · UNSAAC"
+author:
+  - "Ccalloquispe Alvarez, Yaedi Luz"
+  - "Cuyo Lima, Lizbeth Maribel"
+  - "Muñoz Mayhua, Shanda Melisa"
+  - "Surco Quispe, Rosmery"
+date: "`r format(Sys.Date(), '%d de %B de %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+    number_sections: true
+    theme: flatly
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
+                      fig.width = 8, fig.height = 5)
+# IMPORTANTE: antes de compilar (Knit) ejecutar los scripts 01 a 04, que crean
+# las tablas de datos_clean/. Las rutas son RELATIVAS a este archivo (reportes/).
+# echo = FALSE: el informe muestra resultados; el código se ve en /scripts.
+```
+
+```{r carga}
+ipc     <- read.csv("../datos_clean/ipc_cusco_2022_2024.csv", fileEncoding = "UTF-8")
+tablero <- read.csv("../datos_clean/tablero_ipc_anual.csv",   fileEncoding = "UTF-8")
+deflac  <- read.csv("../datos_clean/deflactacion_ingreso.csv", fileEncoding = "UTF-8")
+sector  <- read.csv("../datos_clean/estructura_sectorial.csv", fileEncoding = "UTF-8")
+gini_t  <- read.csv("../datos_clean/desigualdad_gini.csv",     fileEncoding = "UTF-8")
+perc    <- read.csv("../datos_clean/percentiles_ingreso.csv",  fileEncoding = "UTF-8")
+pruebas <- read.csv("../datos_clean/pruebas_hipotesis.csv",    fileEncoding = "UTF-8")
+reg     <- read.csv("../datos_clean/regresion_ingreso.csv",    fileEncoding = "UTF-8")
+errores <- read.csv("../datos_clean/errores_backtesting.csv",  fileEncoding = "UTF-8")
+comp    <- read.csv("../datos_clean/comparacion_bcrp_mef.csv", fileEncoding = "UTF-8")
+esc25   <- read.csv("../datos_clean/escenarios_2025.csv",      fileEncoding = "UTF-8")
+
+serie <- ts(ipc$ipc, start = c(2022, 1), frequency = 12)
+serie_larga <- ts(c(read.csv("../datos_clean/ipc_cusco_2018_2021.csv")$ipc /
+                    read.csv("../datos_clean/ipc_cusco_2018_2021.csv")$ipc[48] * 100,
+                    ipc$ipc), start = c(2018, 1), frequency = 12)
+
+AZUL <- "#0072B2"; NARANJA <- "#E69F00"; GRIS <- "#666666"
+```
+
+# Resumen ejecutivo
+
+*(Redactar 1 párrafo: el IPC de Cusco pasó de 100,41 en enero de 2022 a 114,80
+en diciembre de 2024; la inflación de 2024 fue 1,64 %. El 80 % de los ocupados
+es informal y el Gini del ingreso es 0,47. En el backtesting, el mejor modelo
+fue Naïve, y la proyección del BCRP se acercó más a lo observado que la del MEF.)*
+
+# Datos y método
+
+| Fuente | Uso | Observaciones |
+|---|---|---|
+| IPC de Cusco 2022–2024 (INEI) | Descripción, modelos y backtesting | 36 meses |
+| IPC de Cusco 2018–2021 (INEI) | Estimación del ciclo | 48 meses |
+| EPEN 2023, Cusco (INEI) | Empleo e ingresos | 5 353 ocupados con ingreso |
+| Proyecciones BCRP y MEF | Comparación de pronósticos | 2024 y 2025 |
+
+Los resultados de la EPEN se ponderan con el factor de expansión anual
+(`FAC300_ANUAL`). La descomposición usa STL y el filtro de Hodrick-Prescott.
+Todo el procesamiento se hizo en R, con rutas relativas.
+
+# Inflación y poder adquisitivo, 2022–2024
+
+```{r tablero-ipc}
+knitr::kable(tablero, caption = "Indicadores anuales del IPC de Cusco.")
+```
+
+```{r fig-ipc, fig.cap="Variación interanual y mensual del IPC de Cusco."}
+fecha <- ipc$anio + (ipc$mes - 1) / 12
+vm <- c(NA, diff(ipc$ipc) / ipc$ipc[-nrow(ipc)] * 100)
+vi <- c(rep(NA, 12), ipc$ipc[13:36] / ipc$ipc[1:24] * 100 - 100)
+plot(fecha, vi, type = "l", lwd = 2.2, col = AZUL, xlab = "", ylab = "Variación (%)",
+     ylim = range(vm, vi, na.rm = TRUE))
+lines(fecha, vm, lwd = 1.8, col = NARANJA)
+abline(h = 0, col = GRIS, lty = 3)
+legend("topright", c("Interanual", "Mensual"), col = c(AZUL, NARANJA), lwd = 2, bty = "n")
+```
+
+**Deflactación.** Cada ingreso de la EPEN se dividió entre el IPC del mes de la
+entrevista: Ingreso real = (Ingreso nominal / IPC) × 100.
+
+```{r deflactacion}
+knitr::kable(deflac, caption = "Ingreso laboral nominal y real (S/ de dic-2021), Cusco 2023.")
+```
+
+# Empleo, informalidad y desigualdad
+
+```{r sectorial}
+knitr::kable(sector, caption = "Estructura sectorial del empleo en Cusco, 2023.")
+```
+
+```{r gini}
+knitr::kable(gini_t, caption = "Indicadores de desigualdad del ingreso laboral.")
+knitr::kable(perc, caption = "Percentiles ponderados del ingreso laboral.")
+```
+
+```{r lorenz, fig.cap="Curva de Lorenz del ingreso laboral en Cusco, 2023."}
+epen <- read.csv("../datos_clean/epen_cusco_limpia.csv", fileEncoding = "UTF-8")
+o <- order(epen$ing); x <- epen$ing[o]; w <- epen$FAC300_ANUAL[o]
+X <- c(0, cumsum(w) / sum(w)); Y <- c(0, cumsum(x * w) / sum(x * w))
+plot(X, Y, type = "l", lwd = 2.2, col = AZUL, asp = 1,
+     xlab = "Proporción acumulada de ocupados",
+     ylab = "Proporción acumulada del ingreso")
+abline(0, 1, col = GRIS, lty = 2)
+polygon(c(X, rev(X)), c(Y, rev(X)), col = adjustcolor(AZUL, alpha.f = 0.15), border = NA)
+```
+
+# Pruebas de hipótesis y regresión
+
+```{r pruebas}
+knitr::kable(pruebas, caption = "Pruebas de hipótesis (ponderadas).")
+```
+
+```{r regresion}
+knitr::kable(reg, digits = 4, caption = "Regresión del logaritmo del ingreso laboral.")
+```
+
+**Interpretación:** ser informal se asocia con ingresos
+`r abs(round(reg$Efecto_pct[reg$Variable == "informal"], 1))` % menores; cada
+año de educación se asocia con
+`r round(reg$Efecto_pct[reg$Variable == "educ"], 1)` % más de ingreso; y las
+mujeres ganan `r abs(round(reg$Efecto_pct[reg$Variable == "mujer"], 1))` %
+menos aun controlando educación, informalidad y horas. *(Completar con la
+discusión de significancia estadística vs relevancia económica.)*
+
+# Descomposición de la serie del IPC
+
+```{r stl, fig.cap="Descomposición STL del IPC de Cusco (2022–2024)."}
+desc_stl <- stl(serie, s.window = "periodic", robust = TRUE)
+plot(desc_stl, main = "Descomposición STL del IPC de Cusco")
+```
+
+```{r ciclo, fig.cap="Serie larga 2018–2024: tendencia, estacionalidad y ciclo (filtro HP)."}
+filtro_hp <- function(y, lambda = 129600) {
+  n <- length(y); D <- diff(diag(n), differences = 2)
+  as.numeric(solve(diag(n) + lambda * crossprod(D), as.numeric(y)))
+}
+estac  <- as.numeric(stl(serie_larga, s.window = "periodic", robust = TRUE)$time.series[, "seasonal"])
+sin_e  <- as.numeric(serie_larga) - estac
+tend   <- filtro_hp(sin_e)
+resto  <- sin_e - tend
+ciclo  <- as.numeric(stats::filter(resto, rep(1 / 7, 7)))
+ciclo[is.na(ciclo)] <- resto[is.na(ciclo)]
+componentes <- ts(cbind(Serie = as.numeric(serie_larga), Tendencia = tend,
+                        Estacional = estac, Ciclo = ciclo, Irregular = resto - ciclo),
+                  start = c(2018, 1), frequency = 12)
+plot(componentes, main = "Componentes del IPC de Cusco (2018–2024)")
+```
+
+**Interpretación:** *(la tendencia es creciente; la estacionalidad es pequeña;
+el ciclo tuvo su máximo a inicios de 2023...)*
+
+# Modelos de pronóstico y validación fuera de muestra
+
+Se entrenó con 2022–2023 y se pronosticó 2024 (backtesting). Métricas:
+RMSE = √[Σ(y−ŷ)²/n] y MAPE = (100/n)·Σ|(y−ŷ)/y|.
+
+```{r backtesting}
+knitr::kable(errores, digits = 3,
+             caption = "Error de pronóstico 2024 por modelo (backtesting).")
+```
+
+El modelo con menor error es **`r errores$Modelo[1]`**
+(RMSE = `r round(errores$RMSE[1], 2)`; MAPE = `r round(errores$MAPE[1], 2)` %).
+Con una serie corta (36 meses), los métodos simples superan a los complejos.
+
+# Comparación con las proyecciones del BCRP y del MEF
+
+```{r bcrp-mef}
+knitr::kable(comp, digits = 2,
+             caption = "Inflación 2024: proyecciones oficiales vs. modelos propios.")
+```
+
+La proyección del **`r comp$Fuente[1]`** fue la más cercana a lo observado.
+
+# Pronóstico 2025
+
+```{r pronostico, fig.cap="IPC de Cusco: observado y pronóstico 2025 con el mejor modelo."}
+tabla_t <- function(y) data.frame(y = as.numeric(y), t = seq_along(y),
+                                  mes = factor(cycle(y), levels = 1:12))
+futuro <- function(y, h) data.frame(
+  t   = length(y) + 1:h,
+  mes = factor((cycle(y)[length(y)] + 0:(h - 1)) %% 12 + 1, levels = 1:12))
+modelos <- list(
+  "Naive"                   = function(y, h) rep(as.numeric(tail(y, 1)), h),
+  "Naive estacional"        = function(y, h) rep(as.numeric(tail(y, 12)), length.out = h),
+  "Holt-Winters aditivo"    = function(y, h) as.numeric(predict(HoltWinters(y, seasonal = "additive"), n.ahead = h)),
+  "Tendencia lineal"        = function(y, h) as.numeric(predict(lm(y ~ t, tabla_t(y)), futuro(y, h))),
+  "Tendencia + dummies mes" = function(y, h) as.numeric(predict(lm(y ~ t + mes, tabla_t(y)), futuro(y, h)))
+)
+mejor     <- errores$Modelo[1]
+pred_2025 <- modelos[[mejor]](serie, 12)
+serie_pred <- ts(c(as.numeric(serie), pred_2025), start = c(2022, 1), frequency = 12)
+plot(serie_pred, type = "n", ylab = "IPC (base dic-2021 = 100)",
+     main = paste("IPC de Cusco: observado y pronóstico 2025 —", mejor))
+lines(window(serie_pred, end = c(2024, 12)), lwd = 2)
+lines(window(serie_pred, start = c(2025, 1)), col = "red", lwd = 2, lty = 2)
+legend("topleft", c("Observado", "Pronóstico 2025"),
+       col = c("black", "red"), lty = c(1, 2), lwd = 2, bty = "n")
+```
+
+```{r escenarios}
+knitr::kable(esc25, caption = "Efecto de un año de inflación sobre un ingreso de S/ 1 416.")
+```
+
+# Recomendaciones y conclusiones
+
+*(Insertar la matriz de recomendaciones: formalización con foco rural,
+educación técnica, cuidado infantil, presupuestar en términos reales y
+actualizar los pronósticos cada trimestre, cada una con su evidencia,
+responsable e indicador de seguimiento.)*
+
+**Limitaciones:** la serie de pronóstico tiene 36 meses; la EPEN 2023 cubre un
+solo año; las proyecciones oficiales no son específicas de Cusco; los modelos
+muestran asociaciones, no causalidad.
+
+# Apéndice: código y repositorio
+
+Todo el código y los datos están en el repositorio de GitHub:
+<https://github.com/TU-USUARIO/informalidad-cusco>
+(carpetas `datos_raw`, `datos_clean`, `scripts` y `reportes`, con rutas relativas).
+
+# Referencias
+
+- Instituto Nacional de Estadística e Informática (2025). *Compendio estadístico, Cusco 2024*.
+- BCRP (2023, 2024). *Reporte de Inflación: diciembre*.
+- MEF (2023, 2024). *Marco Macroeconómico Multianual*.
+- Cleveland, R. B. et al. (1990). STL: A seasonal-trend decomposition procedure based on loess. *Journal of Official Statistics*, 6(1), 3–73.
+- Hodrick, R. J. y Prescott, E. C. (1997). Postwar U.S. business cycles. *Journal of Money, Credit and Banking*, 29(1), 1–16.

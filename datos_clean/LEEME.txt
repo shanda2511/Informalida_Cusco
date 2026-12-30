@@ -1,0 +1,4 @@
+# Datos limpios
+
+Aqui se guardan automaticamente los CSV procesados por los scripts
+(tablero_ipc_anual.csv, epen_cusco_limpia.csv, errores_backtesting.csv, etc.)
