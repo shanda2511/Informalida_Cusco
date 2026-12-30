@@ -149,8 +149,7 @@ componentes <- ts(cbind(Serie = as.numeric(serie_larga), Tendencia = tend,
 plot(componentes, main = "Componentes del IPC de Cusco (2018–2024)")
 ```
 
-**Interpretación:** *(la tendencia es creciente; la estacionalidad es pequeña;
-el ciclo tuvo su máximo a inicios de 2023...)*
+**Interpretación:** la tendencia del IPC de Cusco creció durante todo el periodo, de 86,2 en enero de 2018 a 116,8 en diciembre de 2024. La estacionalidad es pequeña, entre -0,47 y 0,38 puntos del índice. El ciclo tuvo su punto más bajo en mayo de 2021 (-3,8 puntos) y el más alto en marzo de 2023 (3,6 puntos), es decir, los precios pasaron de estar por debajo de su tendencia a estar por encima de ella.
 
 # Modelos de pronóstico y validación fuera de muestra
 
