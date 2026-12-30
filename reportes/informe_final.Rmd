@@ -117,7 +117,9 @@ knitr::kable(pruebas, caption = "Pruebas de hipótesis (ponderadas).")
 knitr::kable(reg, digits = 4, caption = "Regresión del logaritmo del ingreso laboral.")
 ```
 
-**Interpretación:** ser informal se asocia con ingresos
+**Interpretación:** el IPC muestra una tendencia creciente, con un alza rápida
+en 2022 y mucho más lenta en 2023 y 2024.
+ser informal se asocia con ingresos
 `r abs(round(reg$Efecto_pct[reg$Variable == "informal"], 1))` % menores; cada
 año de educación se asocia con
 `r round(reg$Efecto_pct[reg$Variable == "educ"], 1)` % más de ingreso; y las
