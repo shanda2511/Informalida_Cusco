@@ -48,17 +48,18 @@ write.csv(ipc_larga_raw, "datos_clean/ipc_cusco_2018_2021.csv", row.names = FALS
 # ==========================================================================
 
 # --- B.1 Importar ---------------------------------------------------------
-# Si descargaron la EPEN en formato SPSS (.sav) del INEI, usar una vez:
-#   install.packages("haven"); library(haven)
-#   epen <- as.data.frame(read_sav("datos_raw/epen2023_cusco.sav"))
-# Con el CSV (datos reales exportados o la base simulada del script 00):
-epen <- read.csv("datos_raw/epen2023_cusco_SIMULADA.csv", fileEncoding = "UTF-8")
+# Microdatos reales del INEI (EPEN 2023), filtrados a Cusco (CCDD = 08).
+epen <- read.csv("datos_raw/08_Cusco_EPEN_Anual_2023.csv", fileEncoding = "UTF-8",
+                 na.strings = c("", " ", "NA"), strip.white = TRUE)
+epen$horas <- epen$whoraT      # horas trabajadas a la semana
+epen$mes   <- epen$MES         # mes de la entrevista
+epen$id    <- seq_len(nrow(epen))
 
 n0 <- nrow(epen)
 cat("Registros en la base cruda:", n0, "\n")
 
 # --- B.2 Duplicados exactos ------------------------------------------------
-epen <- epen[!duplicated(epen), ]
+epen <- epen[!duplicated(epen[setdiff(names(epen), "id")]), ]
 cat("Duplicados eliminados:", n0 - nrow(epen), "\n")
 
 # --- B.3 Outliers (valores atípicos) ---------------------------------------
@@ -86,27 +87,32 @@ cat("Ocupados con ingreso positivo:", nrow(ocup_ing),
 
 # --- B.5 Variables construidas (ver diccionario, Tabla 2 del informe) ------
 ocup_ing$mujer    <- as.integer(ocup_ing$C207 == 2)      # 1 = mujer
-ocup_ing$informal <- ocup_ing$Informal_P                 # 1 = empleo informal
+ocup_ing$informal <- as.integer(ocup_ing$Informal_P == 1)  # EPEN: 1 = informal, 2 = formal
 ocup_ing$ing      <- ocup_ing$ingtrabw                   # ingreso mensual (S/)
 ocup_ing$lning    <- log(ocup_ing$ing)                   # logaritmo del ingreso
 
-# Años de educación aprobados (0 a 18) desde C366 + C366_1/C366_2:
-# inicial = 0; primaria = grado; secundaria = 6 + grado;
-# superior no univ./univ. = 11 + años; posgrado = 16 + años
-anios_base <- c("1" = 0, "3" = 0, "5" = 6, "7" = 11, "9" = 11, "11" = 16)
-educ <- anios_base[as.character(ocup_ing$C366)] + ocup_ing$C366_1
-educ[ocup_ing$C366 == 3] <- pmin(educ[ocup_ing$C366 == 3], 6)   # primaria: máx 6
-educ[ocup_ing$C366 == 5] <- pmin(educ[ocup_ing$C366 == 5], 11)  # secundaria: máx 11
-ocup_ing$educ <- pmin(18, pmax(0, educ))
+# Años de educación según la codificación C366 (1 a 12) de la EPEN
+grado <- ifelse(is.na(ocup_ing$C366_1), ocup_ing$C366_2, ocup_ing$C366_1)
+c366  <- ocup_ing$C366
+ocup_ing$educ <- ifelse(c366 %in% c(1, 2), 0,
+                 ifelse(c366 %in% c(3, 7), grado,
+                 ifelse(c366 == 4, 6,
+                 ifelse(c366 == 5, 6 + ocup_ing$C366_1,
+                 ifelse(c366 == 6, 11,
+                 ifelse(c366 %in% 8:11, 11 + ocup_ing$C366_1, 16 + ocup_ing$C366_1))))))
 
 # Nivel educativo (etiquetas)
-ocup_ing$nivel <- factor(ocup_ing$C366,
-  levels = c(1, 3, 5, 7, 9, 11),
+ocup_ing$nivel <- factor(ifelse(c366 %in% c(1, 2), 1,
+                         ifelse(c366 %in% c(3, 4, 7), 2,
+                         ifelse(c366 %in% c(5, 6), 3,
+                         ifelse(c366 %in% c(8, 9), 4,
+                         ifelse(c366 %in% c(10, 11), 5, 6))))), levels = 1:6,
   labels = c("Inicial o sin nivel", "Primaria", "Secundaria",
              "Superior no universitaria", "Superior universitaria", "Posgrado"))
 
 # Sector de actividad (ramas agrupadas desde CIIU Rev. 4 - C309_COD)
-ocup_ing$sector <- cut(ocup_ing$C309_COD,
+div <- floor(ocup_ing$C309_COD / 100)   # división CIIU (2 dígitos)
+ocup_ing$sector <- cut(div,
   breaks = c(0, 3, 9, 33, 43, 47, 53, 56, 83, 99),
   labels = c("Agropecuario y pesca", "Minería", "Manufactura", "Construcción",
              "Comercio", "Transporte y comunicaciones", "Alojamiento y restaurantes",
@@ -114,8 +120,8 @@ ocup_ing$sector <- cut(ocup_ing$C309_COD,
   include.lowest = TRUE)
 # Ajuste fino: CIIU 84-88 es adm. pública/educación/salud; 90-99 otros servicios
 ocup_ing$sector <- as.character(ocup_ing$sector)
-ocup_ing$sector[ocup_ing$C309_COD >= 84 & ocup_ing$C309_COD <= 88] <- "Adm. pública, educación y salud"
-ocup_ing$sector[ocup_ing$C309_COD >= 90] <- "Otros servicios"
+ocup_ing$sector[div >= 84 & div <= 88] <- "Adm. pública, educación y salud"
+ocup_ing$sector[div >= 90] <- "Otros servicios"
 ocup_ing$sector <- factor(ocup_ing$sector)
 
 # --- B.6 Guardar la base limpia ---------------------------------------------

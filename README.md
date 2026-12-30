@@ -23,7 +23,7 @@
 informalidad-cusco/
 ├── datos_raw/        # Datos originales sin modificar (INEI, EPEN)
 ├── datos_clean/      # Datos procesados y tablas de resultados (15 CSV)
-├── scripts/          # Código R en orden de ejecución (00 → 04)
+├── scripts/          # Código R en orden de ejecución (01 → 04)
 └── reportes/         # Informe dinámico (.Rmd) y figuras (11 PNG)
 ```
 
@@ -31,7 +31,7 @@ informalidad-cusco/
 
 1. Clonar el repositorio y abrirlo como proyecto en RStudio:
    ```bash
-   git clone https://github.com/TU-USUARIO/informalidad-cusco.git
+   git clone https://github.com/shanda2511/Informalida_Cusco.git
    ```
 2. Ejecutar los scripts en orden, **desde la raíz del proyecto**:
 
@@ -55,7 +55,7 @@ informalidad-cusco/
 
 ## Paquetes de R necesarios
 
-- Los **scripts 00 a 04 usan solo R base** (`stats`): no requieren instalar nada.
+- Los **scripts 01 a 04 usan solo R base** (`stats`): no requieren instalar nada.
 - Para compilar el informe: `install.packages("rmarkdown")` (incluye `knitr`).
 - Opcional, si la EPEN se descarga en formato SPSS (.sav): `install.packages("haven")`.
 
@@ -66,15 +66,13 @@ informalidad-cusco/
 - **Proyecciones de inflación:** BCRP, *Reporte de Inflación* dic-2023 y dic-2024 — <https://www.bcrp.gob.pe>
 - **MMM 2024–2027 y 2025–2028:** MEF — <https://www.mef.gob.pe>
 
-> Los archivos de `datos_raw/` incluidos en este repositorio son **simulados**
-> (generados por `scripts/00_datos_ejemplo.R`) para demostrar la
-> reproducibilidad del código. Los resultados del informe final usan los datos
-> oficiales del INEI descargados de los enlaces anteriores.
+> Los archivos de `datos_raw/` son datos oficiales del INEI: la EPEN 2023 filtrada
+> a Cusco (CCDD = 08) y la serie del IPC de Cusco.
 
 ## Principales resultados
 
 - La inflación anual de Cusco se desaceleró de 9,89 % (2022) a 1,64 % (2024).
 - Cerca del 80 % de los ocupados de Cusco tiene empleo informal; el Gini del ingreso laboral es ≈ 0,47.
-- Ser informal se asocia con ingresos ≈ 60 % menores; cada año de educación, con ≈ 6 % más de ingreso.
+- Ser informal se asocia con ingresos ≈ 54 % menores; cada año de educación, con ≈ 7 % más de ingreso.
 - Con una serie corta (36 meses), el método **Naïve** obtuvo el menor error de pronóstico para 2024 (RMSE ≈ 1,1; MAPE ≈ 0,8 %).
 - La proyección del **BCRP (2,3 %)** fue más precisa que la del MEF (3,0 %) para 2024.
