@@ -46,10 +46,7 @@ AZUL <- "#0072B2"; NARANJA <- "#E69F00"; GRIS <- "#666666"
 
 # Resumen ejecutivo
 
-*(Redactar 1 párrafo: el IPC de Cusco pasó de 100,41 en enero de 2022 a 114,80
-en diciembre de 2024; la inflación de 2024 fue 1,64 %. El 80 % de los ocupados
-es informal y el Gini del ingreso es 0,47. En el backtesting, el mejor modelo
-fue Naïve, y la proyección del BCRP se acercó más a lo observado que la del MEF.)*
+Este informe analiza los precios, el empleo y los ingresos en Cusco con datos del INEI. El IPC pasó de 100,41 en enero de 2022 a 114,80 en diciembre de 2024, y la inflación de 2024 fue de 1,64 %. En 2023, el 80,2 % de los ocupados tenía empleo informal y el índice de Gini del ingreso laboral fue de 0,47, lo que muestra una desigualdad importante. Entre los modelos propios evaluados, el método Naïve tuvo el menor error al pronosticar 2024; sin embargo, la proyección del BCRP se acercó más a lo observado que la del MEF y que nuestros modelos.
 
 # Datos y método
 
