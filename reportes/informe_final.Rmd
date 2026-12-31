@@ -46,10 +46,19 @@ AZUL <- "#0072B2"; NARANJA <- "#E69F00"; GRIS <- "#666666"
 
 # Resumen ejecutivo
 
-*(Redactar 1 párrafo: el IPC de Cusco pasó de 100,41 en enero de 2022 a 114,80
-en diciembre de 2024; la inflación de 2024 fue 1,64 %. El 80 % de los ocupados
-es informal y el Gini del ingreso es 0,47. En el backtesting, el mejor modelo
-fue Naïve, y la proyección del BCRP se acercó más a lo observado que la del MEF.)*
+El IPC de Cusco pasó de 100,41 en enero de 2022 a 114,80 en diciembre de 2024,
+con una inflación de apenas 1,64 % en 2024 —la más baja del trienio—, por debajo
+de lo proyectado por el BCRP (2,3 %) y el MEF (3,0 %), siendo el BCRP el más
+cercano a lo observado (error de 0,65 puntos porcentuales). En el mercado laboral
+cusqueño, el 75,6 % de los ocupados con ingreso positivo es informal y el ingreso
+promedio mensual es S/ 1 416, con una desigualdad elevada (Gini = 0,47): el 50 %
+más pobre percibe solo 17,8 % del ingreso total, mientras el 20 % más rico
+concentra 50,1 %. En la validación fuera de muestra sobre 2024, el modelo Naïve
+(caminata aleatoria) fue el más preciso (RMSE = 1,14; MAPE = 0,84 %), superando a
+Holt-Winters y a los modelos de tendencia, reflejo de la estabilidad del IPC en
+2024; bajo dicho modelo el pronóstico para 2025 mantiene el índice en 114,80, y
+con los escenarios oficiales (2,0 %-2,5 %) el ingreso mensual necesario para no
+perder poder adquisitivo ascendería a S/ 1 444-1 451.
 
 # Datos y método
 
