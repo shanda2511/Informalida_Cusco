@@ -23,7 +23,7 @@
 informalidad-cusco/
 ├── datos_raw/        # Datos originales sin modificar (INEI, EPEN)
 ├── datos_clean/      # Datos procesados y tablas de resultados (15 CSV)
-├── scripts/          # Código R en orden de ejecución (00 → 04)
+├── scripts/          # Código R en orden de ejecución (01 → 04)
 └── reportes/         # Informe dinámico (.Rmd) y figuras (11 PNG)
 ```
 
@@ -31,7 +31,7 @@ informalidad-cusco/
 
 1. Clonar el repositorio y abrirlo como proyecto en RStudio:
    ```bash
-   git clone https://github.com/TU-USUARIO/informalidad-cusco.git
+   git clone https://github.com/shanda2511/Informalida_Cusco.git
    ```
 2. Ejecutar los scripts en orden, **desde la raíz del proyecto**:
 
@@ -54,7 +54,7 @@ informalidad-cusco/
 
 ## 📦 Paquetes de R necesarios
 
-- Los **scripts 00 a 04 usan solo R base** (`stats`): no requieren instalar nada.
+- Los **scripts 01 a 04 usan solo R base** (`stats`): no requieren instalar nada.
 - Para compilar el informe: `install.packages("rmarkdown")` (incluye `knitr`).
 - Opcional, si la EPEN se descarga en formato SPSS (.sav): `install.packages("haven")`.
 

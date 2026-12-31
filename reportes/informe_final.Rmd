@@ -134,8 +134,7 @@ knitr::kable(reg, digits = 4, caption = "Regresión del logaritmo del ingreso la
 año de educación se asocia con
 `r round(reg$Efecto_pct[reg$Variable == "educ"], 1)` % más de ingreso; y las
 mujeres ganan `r abs(round(reg$Efecto_pct[reg$Variable == "mujer"], 1))` %
-menos aun controlando educación, informalidad y horas. *(Completar con la
-discusión de significancia estadística vs relevancia económica.)*
+menos aun controlando educación, informalidad y horas. *(La significancia estadística permite identificar si existe evidencia suficiente de una relación entre las variables. Por otro lado, la relevancia económica permite evaluar qué tan importante es esa relación en los ingresos de los trabajadores. Ambos aspectos son necesarios para interpretar adecuadamente los resultados obtenidos.)*
 
 # Descomposición de la serie del IPC
 
@@ -161,8 +160,7 @@ componentes <- ts(cbind(Serie = as.numeric(serie_larga), Tendencia = tend,
 plot(componentes, main = "Componentes del IPC de Cusco (2018–2024)")
 ```
 
-**Interpretación:** *(la tendencia es creciente; la estacionalidad es pequeña;
-el ciclo tuvo su máximo a inicios de 2023...)*
+**Interpretación:** *(La descomposición de la serie permite observar que el IPC de Cusco presenta una tendencia creciente durante el periodo analizado. Asimismo, se identifican variaciones estacionales que reflejan cambios recurrentes en los precios a lo largo del año. El componente irregular recoge movimientos que no son explicados por la tendencia ni por la estacionalidad, con un alza rápida en 2022 y mucho más lenta en 2023 y 2024.)*
 
 # Modelos de pronóstico y validación fuera de muestra
 
@@ -216,22 +214,41 @@ legend("topleft", c("Observado", "Pronóstico 2025"),
 ```{r escenarios}
 knitr::kable(esc25, caption = "Efecto de un año de inflación sobre un ingreso de S/ 1 416.")
 ```
+# Conclusiones
+* La inflación anual de Cusco bajó de 9,89 % (2022) a 1,64 % (2024).
+* Cerca del 80 % de los ocupados tiene empleo informal.
+* La informalidad se asocia con un ingreso cerca de 54 % menor, y ser mujer,
+  con uno cerca de 18 % menor, manteniendo constantes las demás variables.
+* Cada año de educación se asocia con un ingreso cerca de 7 % mayor.
+* El método Naïve tuvo el menor error entre los modelos propios.
 
-# Recomendaciones y conclusiones
+# Recomendaciones
+### Matriz de medidas económicas
 
-*(Insertar la matriz de recomendaciones: formalización con foco rural,
-educación técnica, cuidado infantil, presupuestar en términos reales y
-actualizar los pronósticos cada trimestre, cada una con su evidencia,
-responsable e indicador de seguimiento.)*
+| Medida económica | Evidencia del estudio | Responsable propuesto | Indicador de seguimiento |
+|---|---|---|---|
+| Promover la formalización de pequeños negocios, especialmente en zonas rurales. | El 80,2 % de los ocupados era informal en 2023. | Gobierno Regional y municipalidades. | Porcentaje de empleo formal. |
+| Fortalecer la educación y capacitación técnica. | Cada año adicional de educación se asocia con aproximadamente 7 % más de ingresos. | Gobierno Regional e instituciones educativas. | Número de personas capacitadas. |
+| Facilitar el acceso de las mujeres al empleo formal mediante servicios de cuidado infantil. | Las mujeres perciben aproximadamente 18 % menos de ingresos. | Municipalidades y entidades de trabajo. | Porcentaje de mujeres con empleo formal. |
+| Considerar la inflación al elaborar los presupuestos. | El estudio analiza la evolución de la inflación y del ingreso real de los hogares. | Gobierno Regional y municipalidades. | Presupuesto expresado en términos reales. |
+| Actualizar los pronósticos económicos cada trimestre. | El estudio utiliza una serie de 36 observaciones mensuales. | Equipo técnico de planificación económica. | Número de actualizaciones trimestrales realizadas. |
 
-**Limitaciones:** la serie de pronóstico tiene 36 meses; la EPEN 2023 cubre un
-solo año; las proyecciones oficiales no son específicas de Cusco; los modelos
-muestran asociaciones, no causalidad.
+
+*Reducir los costos y trámites de la formalización, sobre todo para negocios pequeños.
+*Fortalecer la capacitación técnica vinculada a las actividades con más empleo en la región.
+*Impulsar medidas que faciliten el acceso de las mujeres a empleos formales, como servicios de cuidado infantil.
+*Dar seguimiento al ingreso real, y no solo al nominal, al evaluar el poder adquisitivo.
+
+**Limitaciones:** 
+* La serie de pronóstico tiene solo 36 meses y la EPEN cubre un solo año.
+* Las proyecciones del BCRP son para Lima Metropolitana, no para Cusco.
+* La regresión muestra asociaciones, no causalidad, y omite edad y experiencia.
+* Los errores estándar no consideran estratos ni conglomerados.
 
 # Apéndice: código y repositorio
 
 Todo el código y los datos están en el repositorio de GitHub:
-<https://github.com/TU-USUARIO/informalidad-cusco>
+<https://github.com/shanda2511/Informalida_Cusco>
 (carpetas `datos_raw`, `datos_clean`, `scripts` y `reportes`, con rutas relativas).
 
 # Referencias
