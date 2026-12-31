@@ -129,12 +129,7 @@ knitr::kable(pruebas, caption = "Pruebas de hipótesis (ponderadas).")
 knitr::kable(reg, digits = 4, caption = "Regresión del logaritmo del ingreso laboral.")
 ```
 
-**Interpretación:** ser informal se asocia con ingresos
-`r abs(round(reg$Efecto_pct[reg$Variable == "informal"], 1))` % menores; cada
-año de educación se asocia con
-`r round(reg$Efecto_pct[reg$Variable == "educ"], 1)` % más de ingreso; y las
-mujeres ganan `r abs(round(reg$Efecto_pct[reg$Variable == "mujer"], 1))` %
-menos aun controlando educación, informalidad y horas. *(La significancia estadística permite identificar si existe evidencia suficiente de una relación entre las variables. Por otro lado, la relevancia económica permite evaluar qué tan importante es esa relación en los ingresos de los trabajadores. Ambos aspectos son necesarios para interpretar adecuadamente los resultados obtenidos.)*
+**Interpretación:** ser informal se asocia con ingresos `r abs(round(reg$Efecto_pct[reg$Variable == "informal"], 1))` % menores; cada año de educación, con `r round(reg$Efecto_pct[reg$Variable == "educ"], 1)` % más de ingreso; cada hora adicional de trabajo, con `r round(reg$Efecto_pct[reg$Variable == "horas"], 1)` % más; y las mujeres ganan `r abs(round(reg$Efecto_pct[reg$Variable == "mujer"], 1))` % menos, aun comparando personas con la misma educación, informalidad y horas. Los cuatro efectos son estadísticamente significativos al 5 % (valor p menor que 0,05): es muy poco probable que se deban al azar. En importancia económica, la informalidad es la diferencia más grande, seguida de la brecha entre mujeres y hombres. El efecto de un año de educación parece pequeño, pero se acumula: cinco años más se asocian con cerca de `r round((exp(5 * reg$Coeficiente[reg$Variable == "educ"]) - 1) * 100)` % más de ingreso. Estos resultados muestran asociaciones y no prueban que una variable cause la otra.
 
 # Descomposición de la serie del IPC
 

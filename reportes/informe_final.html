@@ -572,12 +572,12 @@ desigualdad</h1>
 <table>
 <caption>Estructura sectorial del empleo en Cusco, 2023.</caption>
 <colgroup>
-<col width="21%" />
-<col width="19%" />
-<col width="12%" />
-<col width="17%" />
-<col width="17%" />
+<col width="35%" />
+<col width="15%" />
 <col width="10%" />
+<col width="14%" />
+<col width="14%" />
+<col width="8%" />
 </colgroup>
 <thead>
 <tr class="header">
@@ -591,12 +591,76 @@ desigualdad</h1>
 </thead>
 <tbody>
 <tr class="odd">
+<td align="left">Agropecuario y pesca</td>
+<td align="right">31.9</td>
+<td align="right">198794</td>
+<td align="right">99.4</td>
+<td align="right">663.5</td>
+<td align="right">36.2</td>
+</tr>
+<tr class="even">
+<td align="left">Adm. pública, educación y salud</td>
+<td align="right">21.4</td>
+<td align="right">133248</td>
+<td align="right">33.3</td>
+<td align="right">2477.7</td>
+<td align="right">44.4</td>
+</tr>
+<tr class="odd">
+<td align="left">Comercio</td>
+<td align="right">14.9</td>
+<td align="right">92746</td>
+<td align="right">71.0</td>
+<td align="right">1321.6</td>
+<td align="right">70.5</td>
+</tr>
+<tr class="even">
+<td align="left">Alojamiento y restaurantes</td>
+<td align="right">7.8</td>
+<td align="right">48356</td>
+<td align="right">84.7</td>
+<td align="right">1278.0</td>
+<td align="right">67.4</td>
+</tr>
+<tr class="odd">
+<td align="left">Construcción</td>
+<td align="right">7.1</td>
+<td align="right">43992</td>
+<td align="right">82.7</td>
+<td align="right">1993.6</td>
+<td align="right">3.3</td>
+</tr>
+<tr class="even">
+<td align="left">Transporte y comunicaciones</td>
+<td align="right">6.6</td>
+<td align="right">41088</td>
+<td align="right">86.7</td>
+<td align="right">1423.1</td>
+<td align="right">7.6</td>
+</tr>
+<tr class="odd">
+<td align="left">Manufactura</td>
+<td align="right">5.8</td>
+<td align="right">36261</td>
+<td align="right">76.3</td>
+<td align="right">1162.9</td>
+<td align="right">46.3</td>
+</tr>
+<tr class="even">
 <td align="left">Otros servicios</td>
-<td align="right">100</td>
-<td align="right">623640</td>
-<td align="right">75.6</td>
-<td align="right">1416</td>
-<td align="right">42.5</td>
+<td align="right">3.8</td>
+<td align="right">23867</td>
+<td align="right">84.5</td>
+<td align="right">1124.7</td>
+<td align="right">61.1</td>
+</tr>
+<tr class="odd">
+<td align="left">Minería</td>
+<td align="right">0.8</td>
+<td align="right">5286</td>
+<td align="right">57.5</td>
+<td align="right">4066.7</td>
+<td align="right">2.2</td>
 </tr>
 </tbody>
 </table>
@@ -737,45 +801,47 @@ regresión</h1>
 <tbody>
 <tr class="odd">
 <td align="left">(Intercept)</td>
-<td align="right">5.8042</td>
+<td align="right">5.8393</td>
 <td align="right">NA</td>
-<td align="right">0.0000</td>
+<td align="right">0</td>
 </tr>
 <tr class="even">
 <td align="left">mujer</td>
-<td align="right">-0.0919</td>
-<td align="right">-8.7777</td>
-<td align="right">0.0025</td>
+<td align="right">-0.1958</td>
+<td align="right">-17.7853</td>
+<td align="right">0</td>
 </tr>
 <tr class="odd">
 <td align="left">informal</td>
-<td align="right">-0.8208</td>
-<td align="right">-55.9904</td>
-<td align="right">0.0000</td>
+<td align="right">-0.7774</td>
+<td align="right">-54.0423</td>
+<td align="right">0</td>
 </tr>
 <tr class="even">
 <td align="left">educ</td>
-<td align="right">0.0685</td>
-<td align="right">7.0905</td>
-<td align="right">0.0000</td>
+<td align="right">0.0679</td>
+<td align="right">7.0280</td>
+<td align="right">0</td>
 </tr>
 <tr class="odd">
 <td align="left">horas</td>
-<td align="right">0.0201</td>
-<td align="right">2.0280</td>
-<td align="right">0.0000</td>
+<td align="right">0.0210</td>
+<td align="right">2.1269</td>
+<td align="right">0</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Interpretación:</strong> ser informal se asocia con ingresos
-56 % menores; cada año de educación se asocia con 7.1 % más de ingreso;
-y las mujeres ganan 8.8 % menos aun controlando educación, informalidad
-y horas. <em>(La significancia estadística permite identificar si existe
-evidencia suficiente de una relación entre las variables. Por otro lado,
-la relevancia económica permite evaluar qué tan importante es esa
-relación en los ingresos de los trabajadores. Ambos aspectos son
-necesarios para interpretar adecuadamente los resultados
-obtenidos.)</em></p>
+54 % menores; cada año de educación, con 7 % más de ingreso; cada hora
+adicional de trabajo, con 2.1 % más; y las mujeres ganan 17.8 % menos,
+aun comparando personas con la misma educación, informalidad y horas.
+Los cuatro efectos son estadísticamente significativos al 5 % (valor p
+menor que 0,05): es muy poco probable que se deban al azar. En
+importancia económica, la informalidad es la diferencia más grande,
+seguida de la brecha entre mujeres y hombres. El efecto de un año de
+educación parece pequeño, pero se acumula: cinco años más se asocian con
+cerca de 40 % más de ingreso. Estos resultados muestran asociaciones y
+no prueban que una variable cause la otra.</p>
 </div>
 <div id="descomposición-de-la-serie-del-ipc" class="section level1" number="6">
 <h1><span class="header-section-number">6</span> Descomposición de la
