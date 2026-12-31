@@ -201,7 +201,10 @@ mtext("Fuente: EPEN 2023 (INEI). Promedios ponderados con FAC300_ANUAL.", 1, 4, 
 dev.off()
 
 # --- 4.2 Informalidad: Cusco vs Perú (Figura 5) ------------------------------
-tasa_cusco <- wmean(epen$informal, epen$FAC300_ANUAL) * 100
+# Cusco sobre TODOS los ocupados, igual que la tasa nacional
+base <- read.csv("datos_raw/epen2023_cusco.csv", fileEncoding = "UTF-8")
+base <- base[which(base$OCUP300 == 1 & !is.na(base$FAC300_ANUAL) & !is.na(base$Informal_P)), ]
+tasa_cusco <- wmean(as.integer(base$Informal_P == 1), base$FAC300_ANUAL) * 100
 tasa_peru  <- 71.1    # INEI, Producción y empleo informal 2022-2023
 cat(sprintf("Informalidad Cusco: %.1f %% | Perú: %.1f %% (diferencia: %.1f p.p.)\n",
             tasa_cusco, tasa_peru, tasa_cusco - tasa_peru))

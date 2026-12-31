@@ -55,9 +55,12 @@ cat(sprintf("t = %.1f, p-valor = %.3g\n\n", p_form$t, p_form$p))
 # ==========================================================================
 # 2. PROPORCIÓN: informalidad de Cusco vs promedio nacional (71.1 %, INEI)
 # ==========================================================================
-p_cusco <- wmean(epen$informal, w)
+# La tasa nacional (71,1 %) es sobre TODOS los ocupados: Cusco se calcula igual
+base    <- read.csv("datos_raw/epen2023_cusco.csv", fileEncoding = "UTF-8")
+base    <- base[which(base$OCUP300 == 1 & !is.na(base$FAC300_ANUAL) & !is.na(base$Informal_P)), ]
+p_cusco <- wmean(as.integer(base$Informal_P == 1), base$FAC300_ANUAL)
 p_peru  <- 0.711
-n_ef    <- neff(w)
+n_ef    <- neff(base$FAC300_ANUAL)
 z       <- (p_cusco - p_peru) / sqrt(p_peru * (1 - p_peru) / n_ef)
 p_prop  <- 2 * pnorm(-abs(z))
 cat("== Informalidad: Cusco vs Perú ==\n")
