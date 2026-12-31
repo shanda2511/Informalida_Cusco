@@ -75,7 +75,7 @@ informalidad-cusco/
 ## Principales resultados
 
 - La inflación anual de Cusco se desaceleró de 9,89 % (2022) a **1,64 % (2024)**.
-- El **75,6 %** de los ocupados con ingreso positivo de Cusco tiene empleo informal; el Gini del ingreso laboral es ≈ 0,47 (el 20 % más rico concentra 50,1 % del ingreso).
-- Ser informal se asocia con ingresos ≈ **56 % menores**; cada año de educación, con ≈ **7,1 % más** de ingreso; y ser mujer, con ≈ 8,8 % menos (todos significativos).
+- El **80,2 %** de los ocupados de Cusco tiene empleo informal, 9,1 puntos más que el promedio del Perú (71,1 %); el Gini del ingreso laboral es ≈ 0,47 (el 20 % más rico concentra 50,1 % del ingreso).
+- Ser informal se asocia con ingresos ≈ **54 % menores**; cada año de educación, con ≈ **7,0 % más** de ingreso; y ser mujer, con ≈ 17,8 % menos (todos significativos).
 - Con una serie corta (36 meses), el método **Naïve** obtuvo el menor error de pronóstico para 2024 (RMSE ≈ 1,14; MAPE ≈ 0,84 %).
 - La proyección del **BCRP (2,3 %)** fue más precisa que la del MEF (3,0 %) para 2024 (error de 0,65 p.p. vs. 1,34 p.p.).
