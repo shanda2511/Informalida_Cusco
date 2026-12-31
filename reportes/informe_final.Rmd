@@ -148,8 +148,7 @@ componentes <- ts(cbind(Serie = as.numeric(serie_larga), Tendencia = tend,
 plot(componentes, main = "Componentes del IPC de Cusco (2018–2024)")
 ```
 
-**Interpretación:** *(el IPC muestra una tendencia creciente, con un alza rápida
-en 2022 y mucho más lenta en 2023 y 2024.)*
+**Interpretación:** *(La descomposición de la serie permite observar que el IPC de Cusco presenta una tendencia creciente durante el periodo analizado. Asimismo, se identifican variaciones estacionales que reflejan cambios recurrentes en los precios a lo largo del año. El componente irregular recoge movimientos que no son explicados por la tendencia ni por la estacionalidad, con un alza rápida en 2022 y mucho más lenta en 2023 y 2024.)*
 
 # Modelos de pronóstico y validación fuera de muestra
 
