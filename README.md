@@ -11,13 +11,13 @@
 
 ---
 
-## 📌 Preguntas de investigación
+## Preguntas de investigación
 
 1. ¿Cómo se relacionan la informalidad, el sexo y la educación con el ingreso laboral en Cusco?
 2. ¿Qué componentes (tendencia, estacionalidad y ciclo) explican la evolución del IPC de Cusco?
 3. ¿Qué método pronostica mejor el IPC y cómo se compara con las proyecciones oficiales del BCRP y del MEF?
 
-## 📂 Estructura del repositorio
+## Estructura del repositorio
 
 ```
 informalidad-cusco/
@@ -27,7 +27,7 @@ informalidad-cusco/
 └── reportes/         # Informe dinámico (.Rmd) y figuras (11 PNG)
 ```
 
-## ▶️ Instrucciones de reproducción
+## Instrucciones de reproducción
 
 1. Clonar el repositorio y abrirlo como proyecto en RStudio:
    ```bash
@@ -52,27 +52,27 @@ informalidad-cusco/
 3. Compilar el informe dinámico: abrir `reportes/informe_final.Rmd` y presionar **Knit**
    (requiere una sola vez: `install.packages("rmarkdown")`).
 
-## 📦 Paquetes de R necesarios
+## Paquetes de R necesarios
 
 - Los **scripts 01 a 04 usan solo R base** (`stats`): no requieren instalar nada.
 - Para compilar el informe: `install.packages("rmarkdown")` (incluye `knitr`).
 - Opcional, si la EPEN se descarga en formato SPSS (.sav): `install.packages("haven")`.
 
-## 🗂️ Fuentes de datos
+## Fuentes de datos
 
 - **IPC de Cusco (2018–2024):** INEI — <https://www.inei.gob.pe> (base dic-2021 = 100; la serie 2018–2021 se empalmó desde base 2009)
 - **Microdatos EPEN 2023 (Cusco):** INEI — <https://proyectos.inei.gob.pe/microdatos/> (se pondera con `FAC300_ANUAL`)
 - **Proyecciones de inflación:** BCRP, *Reporte de Inflación* dic-2023 y dic-2024 — <https://www.bcrp.gob.pe>
 - **MMM 2024–2027 y 2025–2028:** MEF — <https://www.mef.gob.pe>
 
-> 📁 Los archivos de `datos_raw/` y `datos_clean/` incluidos en este repositorio
+> Los archivos de `datos_raw/` y `datos_clean/` incluidos en este repositorio
 > son los datos **reales del INEI** ya procesados (EPEN 2023 Cusco e IPC 2018–2024).
 > El archivo de microdatos original `08_Cusco_EPEN_Anual_2023.csv` (~108 MB) no se
 > incluye por el límite de tamaño de GitHub (100 MB); se descarga del portal de
 > microdatos del INEI y se coloca en `datos_raw/` para reproducir todo el pipeline
 > desde el script `00b`.
 
-## 📊 Principales resultados
+## Principales resultados
 
 - La inflación anual de Cusco se desaceleró de 9,89 % (2022) a **1,64 % (2024)**.
 - El **75,6 %** de los ocupados con ingreso positivo de Cusco tiene empleo informal; el Gini del ingreso laboral es ≈ 0,47 (el 20 % más rico concentra 50,1 % del ingreso).
