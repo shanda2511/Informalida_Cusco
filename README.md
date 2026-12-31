@@ -37,8 +37,7 @@ informalidad-cusco/
 
    | Script | Qué hace |
    |---|---|
-   | `scripts/00_datos_ejemplo.R` | *(Opcional)* Genera datos **simulados** para probar que todo el código corre. Con los datos reales del INEI, omitir este paso. |
-   | `scripts/00b_preparar_datos_reales.R` | Adapta los archivos **reales del INEI** (.sav/.dta/.csv del IPC y la EPEN) al formato que esperan los scripts, con verificaciones automáticas. |
+   | `scripts/00b_preparar_datos_reales.R` | Adapta los archivos **reales del INEI** (.sav/.csv del IPC y la EPEN) al formato que esperan los scripts, con verificaciones automáticas. |
    | `scripts/01_limpieza_datos.R` | Limpieza: duplicados, valores perdidos, atípicos; construye variables y exporta el diccionario. |
    | `scripts/02_indicadores_figuras.R` | Tablero de inflación, deflactación, estructura sectorial, Gini/Lorenz y 8 figuras. |
    | `scripts/03_inferencia_regresion.R` | Pruebas de hipótesis y regresión del logaritmo del ingreso. |
@@ -66,13 +65,17 @@ informalidad-cusco/
 - **Proyecciones de inflación:** BCRP, *Reporte de Inflación* dic-2023 y dic-2024 — <https://www.bcrp.gob.pe>
 - **MMM 2024–2027 y 2025–2028:** MEF — <https://www.mef.gob.pe>
 
-> Los archivos de `datos_raw/` son datos oficiales del INEI: la EPEN 2023 filtrada
-> a Cusco (CCDD = 08) y la serie del IPC de Cusco.
+> Los archivos de `datos_raw/` y `datos_clean/` incluidos en este repositorio
+> son los datos **reales del INEI** ya procesados (EPEN 2023 Cusco e IPC 2018–2024).
+> El archivo de microdatos original `08_Cusco_EPEN_Anual_2023.csv` (~108 MB) no se
+> incluye por el límite de tamaño de GitHub (100 MB); se descarga del portal de
+> microdatos del INEI y se coloca en `datos_raw/` para reproducir todo el pipeline
+> desde el script `00b`.
 
 ## Principales resultados
 
-- La inflación anual de Cusco se desaceleró de 9,89 % (2022) a 1,64 % (2024).
-- Cerca del 80 % de los ocupados de Cusco tiene empleo informal; el Gini del ingreso laboral es ≈ 0,47.
-- Ser informal se asocia con ingresos ≈ 54 % menores; cada año de educación, con ≈ 7 % más de ingreso.
-- Con una serie corta (36 meses), el método **Naïve** obtuvo el menor error de pronóstico para 2024 (RMSE ≈ 1,1; MAPE ≈ 0,8 %).
-- La proyección del **BCRP (2,3 %)** fue más precisa que la del MEF (3,0 %) para 2024.
+- La inflación anual de Cusco se desaceleró de 9,89 % (2022) a **1,64 % (2024)**.
+- El **75,6 %** de los ocupados con ingreso positivo de Cusco tiene empleo informal; el Gini del ingreso laboral es ≈ 0,47 (el 20 % más rico concentra 50,1 % del ingreso).
+- Ser informal se asocia con ingresos ≈ **56 % menores**; cada año de educación, con ≈ **7,1 % más** de ingreso; y ser mujer, con ≈ 8,8 % menos (todos significativos).
+- Con una serie corta (36 meses), el método **Naïve** obtuvo el menor error de pronóstico para 2024 (RMSE ≈ 1,14; MAPE ≈ 0,84 %).
+- La proyección del **BCRP (2,3 %)** fue más precisa que la del MEF (3,0 %) para 2024 (error de 0,65 p.p. vs. 1,34 p.p.).

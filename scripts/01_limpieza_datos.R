@@ -48,18 +48,14 @@ write.csv(ipc_larga_raw, "datos_clean/ipc_cusco_2018_2021.csv", row.names = FALS
 # ==========================================================================
 
 # --- B.1 Importar ---------------------------------------------------------
-# Microdatos reales del INEI (EPEN 2023), filtrados a Cusco (CCDD = 08).
-epen <- read.csv("datos_raw/08_Cusco_EPEN_Anual_2023.csv", fileEncoding = "UTF-8",
-                 na.strings = c("", " ", "NA"), strip.white = TRUE)
-epen$horas <- epen$whoraT      # horas trabajadas a la semana
-epen$mes   <- epen$MES         # mes de la entrevista
-epen$id    <- seq_len(nrow(epen))
+# Con el CSV (datos reales exportados o la base simulada del script 00):
+epen <- read.csv("datos_raw/epen2023_cusco.csv", fileEncoding = "UTF-8")
 
 n0 <- nrow(epen)
 cat("Registros en la base cruda:", n0, "\n")
 
-# --- B.2 Duplicados exactos ------------------------------------------------
-epen <- epen[!duplicated(epen[setdiff(names(epen), "id")]), ]
+# --- B.2 Duplicados exactos ---
+epen <- epen[!duplicated(epen), ]
 cat("Duplicados eliminados:", n0 - nrow(epen), "\n")
 
 # --- B.3 Outliers (valores atípicos) ---------------------------------------
@@ -87,7 +83,8 @@ cat("Ocupados con ingreso positivo:", nrow(ocup_ing),
 
 # --- B.5 Variables construidas (ver diccionario, Tabla 2 del informe) ------
 ocup_ing$mujer    <- as.integer(ocup_ing$C207 == 2)      # 1 = mujer
-ocup_ing$informal <- as.integer(ocup_ing$Informal_P == 1)  # EPEN: 1 = informal, 2 = formal
+# OJO: en la EPEN real Informal_P viene 1 = informal, 2 = formal -> recodificar:
+ocup_ing$informal <- as.integer(ocup_ing$Informal_P == 1)  # 1 = empleo informal
 ocup_ing$ing      <- ocup_ing$ingtrabw                   # ingreso mensual (S/)
 ocup_ing$lning    <- log(ocup_ing$ing)                   # logaritmo del ingreso
 

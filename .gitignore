@@ -15,3 +15,4 @@ Thumbs.db
 # Salidas parciales de knitr
 *_cache/
 *_files/
+datos_raw/08_Cusco_EPEN_Anual_2023.csv

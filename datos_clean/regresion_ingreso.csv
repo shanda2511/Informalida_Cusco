@@ -1,6 +1,6 @@
 "Variable","Coeficiente","Efecto_pct","p_valor"
-"(Intercept)",5.8393,NA,0
-"mujer",-0.1958,-17.7853,0
-"informal",-0.7774,-54.0423,0
-"educ",0.0679,7.028,0
-"horas",0.021,2.1269,0
+"(Intercept)",5.8042,NA,0
+"mujer",-0.0919,-8.7777,0.0025
+"informal",-0.8208,-55.9904,0
+"educ",0.0685,7.0905,0
+"horas",0.0201,2.028,0
