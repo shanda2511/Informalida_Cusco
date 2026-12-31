@@ -231,7 +231,7 @@ responsable e indicador de seguimiento.)*
 # Apéndice: código y repositorio
 
 Todo el código y los datos están en el repositorio de GitHub:
-<https://github.com/TU-USUARIO/informalidad-cusco>
+<https://github.com/shanda2511/Informalida_Cusco>
 (carpetas `datos_raw`, `datos_clean`, `scripts` y `reportes`, con rutas relativas).
 
 # Referencias
