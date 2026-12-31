@@ -1,4 +1,4 @@
 "Prueba","Estadistico","p_valor","Decision_5pct"
 "Dif. medias ingreso: hombres - mujeres",5.82,5.9e-09,"Rechaza H0"
 "Dif. medias ingreso: formales - informales",23.7,3.67e-124,"Rechaza H0"
-"Proporción informal: Cusco vs Perú (71.1 %)",4.7,2.65e-06,"Rechaza H0"
+"Proporción informal: Cusco vs Perú (71.1 %)",10.44,1.64e-25,"Rechaza H0"

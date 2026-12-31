@@ -129,12 +129,7 @@ knitr::kable(pruebas, caption = "Pruebas de hipótesis (ponderadas).")
 knitr::kable(reg, digits = 4, caption = "Regresión del logaritmo del ingreso laboral.")
 ```
 
-**Interpretación:** ser informal se asocia con ingresos
-`r abs(round(reg$Efecto_pct[reg$Variable == "informal"], 1))` % menores; cada
-año de educación se asocia con
-`r round(reg$Efecto_pct[reg$Variable == "educ"], 1)` % más de ingreso; y las
-mujeres ganan `r abs(round(reg$Efecto_pct[reg$Variable == "mujer"], 1))` %
-menos aun controlando educación, informalidad y horas. *(La significancia estadística permite identificar si existe evidencia suficiente de una relación entre las variables. Por otro lado, la relevancia económica permite evaluar qué tan importante es esa relación en los ingresos de los trabajadores. Ambos aspectos son necesarios para interpretar adecuadamente los resultados obtenidos.)*
+**Interpretación:** ser informal se asocia con ingresos `r abs(round(reg$Efecto_pct[reg$Variable == "informal"], 1))` % menores; cada año de educación, con `r round(reg$Efecto_pct[reg$Variable == "educ"], 1)` % más de ingreso; cada hora adicional de trabajo, con `r round(reg$Efecto_pct[reg$Variable == "horas"], 1)` % más; y las mujeres ganan `r abs(round(reg$Efecto_pct[reg$Variable == "mujer"], 1))` % menos, aun comparando personas con la misma educación, informalidad y horas. Los cuatro efectos son estadísticamente significativos al 5 % (valor p menor que 0,05): es muy poco probable que se deban al azar. En importancia económica, la informalidad es la diferencia más grande, seguida de la brecha entre mujeres y hombres. El efecto de un año de educación parece pequeño, pero se acumula: cinco años más se asocian con cerca de `r round((exp(5 * reg$Coeficiente[reg$Variable == "educ"]) - 1) * 100)` % más de ingreso. Estos resultados muestran asociaciones y no prueban que una variable cause la otra.
 
 # Descomposición de la serie del IPC
 
@@ -160,7 +155,7 @@ componentes <- ts(cbind(Serie = as.numeric(serie_larga), Tendencia = tend,
 plot(componentes, main = "Componentes del IPC de Cusco (2018–2024)")
 ```
 
-**Interpretación:** *(La descomposición de la serie permite observar que el IPC de Cusco presenta una tendencia creciente durante el periodo analizado. Asimismo, se identifican variaciones estacionales que reflejan cambios recurrentes en los precios a lo largo del año. El componente irregular recoge movimientos que no son explicados por la tendencia ni por la estacionalidad, con un alza rápida en 2022 y mucho más lenta en 2023 y 2024.)*
+**Interpretación:** la descomposición muestra que la tendencia del IPC de Cusco creció durante todo el periodo, de 86,2 en enero de 2018 a 116,8 en diciembre de 2024, con un alza rápida en 2022 y mucho más lenta en 2023 y 2024. La estacionalidad, es decir, los cambios que se repiten cada año, es pequeña, entre -0,47 y 0,38 puntos del índice. El ciclo tuvo su punto más bajo en mayo de 2021 (-3,8 puntos) y el más alto en marzo de 2023 (3,6 puntos): los precios pasaron de estar por debajo de su tendencia a estar por encima de ella. El componente irregular recoge los movimientos que no explican los demás componentes.
 
 # Modelos de pronóstico y validación fuera de muestra
 
