@@ -117,9 +117,7 @@ knitr::kable(pruebas, caption = "Pruebas de hipótesis (ponderadas).")
 knitr::kable(reg, digits = 4, caption = "Regresión del logaritmo del ingreso laboral.")
 ```
 
-**Interpretación:** el IPC muestra una tendencia creciente, con un alza rápida
-en 2022 y mucho más lenta en 2023 y 2024.
-ser informal se asocia con ingresos
+**Interpretación:** ser informal se asocia con ingresos
 `r abs(round(reg$Efecto_pct[reg$Variable == "informal"], 1))` % menores; cada
 año de educación se asocia con
 `r round(reg$Efecto_pct[reg$Variable == "educ"], 1)` % más de ingreso; y las
@@ -151,8 +149,8 @@ componentes <- ts(cbind(Serie = as.numeric(serie_larga), Tendencia = tend,
 plot(componentes, main = "Componentes del IPC de Cusco (2018–2024)")
 ```
 
-**Interpretación:** *(la tendencia es creciente; la estacionalidad es pequeña;
-el ciclo tuvo su máximo a inicios de 2023...)*
+**Interpretación:** *(el IPC muestra una tendencia creciente, con un alza rápida
+en 2022 y mucho más lenta en 2023 y 2024.)*
 
 # Modelos de pronóstico y validación fuera de muestra
 
@@ -206,9 +204,15 @@ legend("topleft", c("Observado", "Pronóstico 2025"),
 ```{r escenarios}
 knitr::kable(esc25, caption = "Efecto de un año de inflación sobre un ingreso de S/ 1 416.")
 ```
+# Conclusiones
+* La inflación anual de Cusco bajó de 9,89 % (2022) a 1,64 % (2024).
+* Cerca del 80 % de los ocupados tiene empleo informal.
+* La informalidad se asocia con un ingreso cerca de 54 % menor, y ser mujer,
+  con uno cerca de 18 % menor, manteniendo constantes las demás variables.
+* Cada año de educación se asocia con un ingreso cerca de 7 % mayor.
+* El método Naïve tuvo el menor error entre los modelos propios.
 
-# Recomendaciones y conclusiones
-
+# Recomendaciones
 *(Insertar la matriz de recomendaciones: formalización con foco rural,
 educación técnica, cuidado infantil, presupuestar en términos reales y
 actualizar los pronósticos cada trimestre, cada una con su evidencia,
