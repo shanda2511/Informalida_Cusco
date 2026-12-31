@@ -211,10 +211,17 @@ knitr::kable(esc25, caption = "Efecto de un año de inflación sobre un ingreso 
 * El método Naïve tuvo el menor error entre los modelos propios.
 
 # Recomendaciones
-*(Insertar la matriz de recomendaciones: formalización con foco rural,
-educación técnica, cuidado infantil, presupuestar en términos reales y
-actualizar los pronósticos cada trimestre, cada una con su evidencia,
-responsable e indicador de seguimiento.)*
+### Matriz de medidas económicas
+
+| Medida económica | Evidencia del estudio | Responsable propuesto | Indicador de seguimiento |
+|---|---|---|---|
+| Promover la formalización de pequeños negocios, especialmente en zonas rurales. | El 80,2 % de los ocupados era informal en 2023. | Gobierno Regional y municipalidades. | Porcentaje de empleo formal. |
+| Fortalecer la educación y capacitación técnica. | Cada año adicional de educación se asocia con aproximadamente 7 % más de ingresos. | Gobierno Regional e instituciones educativas. | Número de personas capacitadas. |
+| Facilitar el acceso de las mujeres al empleo formal mediante servicios de cuidado infantil. | Las mujeres perciben aproximadamente 18 % menos de ingresos. | Municipalidades y entidades de trabajo. | Porcentaje de mujeres con empleo formal. |
+| Considerar la inflación al elaborar los presupuestos. | El estudio analiza la evolución de la inflación y del ingreso real de los hogares. | Gobierno Regional y municipalidades. | Presupuesto expresado en términos reales. |
+| Actualizar los pronósticos económicos cada trimestre. | El estudio utiliza una serie de 36 observaciones mensuales. | Equipo técnico de planificación económica. | Número de actualizaciones trimestrales realizadas. |
+
+
 *Reducir los costos y trámites de la formalización, sobre todo para negocios pequeños.
 *Fortalecer la capacitación técnica vinculada a las actividades con más empleo en la región.
 *Impulsar medidas que faciliten el acceso de las mujeres a empleos formales, como servicios de cuidado infantil.
