@@ -222,9 +222,11 @@ responsable e indicador de seguimiento.)*
 *Impulsar medidas que faciliten el acceso de las mujeres a empleos formales, como servicios de cuidado infantil.
 *Dar seguimiento al ingreso real, y no solo al nominal, al evaluar el poder adquisitivo.
 
-**Limitaciones:** la serie de pronóstico tiene 36 meses; la EPEN 2023 cubre un
-solo año; las proyecciones oficiales no son específicas de Cusco; los modelos
-muestran asociaciones, no causalidad.
+**Limitaciones:** 
+* La serie de pronóstico tiene solo 36 meses y la EPEN cubre un solo año.
+* Las proyecciones del BCRP son para Lima Metropolitana, no para Cusco.
+* La regresión muestra asociaciones, no causalidad, y omite edad y experiencia.
+* Los errores estándar no consideran estratos ni conglomerados.
 
 # Apéndice: código y repositorio
 
